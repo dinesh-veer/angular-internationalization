@@ -1,4 +1,7 @@
 {
-    "message": "Welcome to PhraseApp i18next"
+  "message": "Welcome to PhraseApp i18next",
+  "_languages": {
+    "en": "English",
+    "el": "Greek"
   }
-  
+}

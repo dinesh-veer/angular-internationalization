@@ -1,3 +1,7 @@
 {
-    "message": "Καλως ήλθατε στο PhraseApp i18next"
+  "message": "Καλως ήλθατε στο PhraseApp i18next",
+  "_languages": {
+    "en": "English",
+    "el": "Greek"
   }
+}
