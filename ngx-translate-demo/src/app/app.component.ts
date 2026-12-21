@@ -1,16 +1,21 @@
 import { Component } from '@angular/core';
-import { TranslateService } from '@ngx-translate/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { TranslateService, TranslatePipe } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-root',
+  standalone: true,
+  imports: [CommonModule, FormsModule, TranslatePipe],
   templateUrl: './app.component.html',
   styleUrls: ['./app.component.css']
 })
 export class AppComponent {
   title = 'ngx-translate-demo';
-  constructor(private translate:  TranslateService){
+  constructor(public translate: TranslateService) {
     translate.addLangs(['en', 'de']);
-    translate.setDefaultLang('en');
+    translate.setFallbackLang('en');
+    translate.use('en');
   }
 
   switchLang(lang: string) {
