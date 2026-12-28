@@ -1,32 +1,38 @@
-import { Component, OnInit, Input } from '@angular/core';
-import { TranslateService } from '@ngx-translate/core';
+import { Component } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { TranslateService, TranslatePipe } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-example',
+  standalone: true,
+  imports: [CommonModule, FormsModule, TranslatePipe],
   templateUrl: './example.component.html',
   styleUrls: ['./example.component.scss']
 })
-export class ExampleComponent implements OnInit {
-
+export class ExampleComponent {
   param = { value: 'Robby' };
   optsDefault = 'en';
-  opts = [{
-    value: 'en',
-    translate: 'lang.en',
-  }, {
-    value: 'zh-tw',
-    translate: 'lang.zh-tw',
-  }, {
-    value: 'zh-cn',
-    translate: 'lang.zh-cn',
-  }]
+  opts = [
+    {
+      value: 'en',
+      translate: 'lang.en',
+    },
+    {
+      value: 'zh-tw',
+      translate: 'lang.zh-tw',
+    },
+    {
+      value: 'zh-cn',
+      translate: 'lang.zh-cn',
+    }
+  ];
 
   constructor(private translate: TranslateService) { }
 
-  ngOnInit() { }
-
-  changeLocale(e) {
-    this.translate.use(e.target.value.split(' ')[1]);
+  changeLocale(e: any) {
+    const val = e?.target?.value || this.optsDefault;
+    const lang = val.includes(' ') ? val.split(' ')[1] : val;
+    this.translate.use(lang);
   }
-
 }
