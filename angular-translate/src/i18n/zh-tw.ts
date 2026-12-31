@@ -5,4 +5,4 @@ export default {
   'lang.zh-cn': '簡體中文',
   'hello': '你好!',
   'name': '我的名字是 {{value}}',
-}
+};
