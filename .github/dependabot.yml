@@ -1,0 +1,204 @@
+# Dependabot configuration for Angular Internationalization Monorepo
+# Docs: https://docs.github.com/en/code-security/dependabot/dependabot-version-updates/configuration-options-for-the-dependabot.yml-file
+#
+# Schedule runs in Indian Standard Time (IST = UTC+5:30, timezone: Asia/Kolkata)
+# Weekly on Monday at 09:00 IST (03:30 UTC)
+
+version: 2
+
+updates:
+
+  # ─────────────────────────────────────────────
+  # 1. angular-i18n-example (Native @angular/localize)
+  # ─────────────────────────────────────────────
+  - package-ecosystem: "npm"
+    directory: "/angular-i18n-example"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "09:00"
+      timezone: "Asia/Kolkata"
+    open-pull-requests-limit: 10
+    labels:
+      - "dependencies"
+      - "angular-i18n-example"
+      - "npm"
+    commit-message:
+      prefix: "chore(deps)"
+      prefix-development: "chore(dev-deps)"
+      include: "scope"
+    reviewers: []
+    groups:
+      angular-core:
+        patterns:
+          - "@angular/*"
+          - "@angular-devkit/*"
+        update-types:
+          - "minor"
+          - "patch"
+      testing:
+        patterns:
+          - "vitest"
+          - "@vitest/*"
+        update-types:
+          - "minor"
+          - "patch"
+      typescript:
+        patterns:
+          - "typescript"
+          - "tslib"
+        update-types:
+          - "minor"
+          - "patch"
+
+  # ─────────────────────────────────────────────
+  # 2. ngx-translate-demo (Runtime HTTP JSON loader)
+  # ─────────────────────────────────────────────
+  - package-ecosystem: "npm"
+    directory: "/ngx-translate-demo"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "09:00"
+      timezone: "Asia/Kolkata"
+    open-pull-requests-limit: 10
+    labels:
+      - "dependencies"
+      - "ngx-translate-demo"
+      - "npm"
+    commit-message:
+      prefix: "chore(deps)"
+      prefix-development: "chore(dev-deps)"
+      include: "scope"
+    reviewers: []
+    groups:
+      angular-core:
+        patterns:
+          - "@angular/*"
+          - "@angular-devkit/*"
+        update-types:
+          - "minor"
+          - "patch"
+      ngx-translate:
+        patterns:
+          - "@ngx-translate/*"
+        update-types:
+          - "minor"
+          - "patch"
+      bootstrap:
+        patterns:
+          - "bootstrap"
+        update-types:
+          - "minor"
+          - "patch"
+      testing:
+        patterns:
+          - "vitest"
+          - "@vitest/*"
+        update-types:
+          - "minor"
+          - "patch"
+
+  # ─────────────────────────────────────────────
+  # 3. angular-translate (Bundled In-Memory Dictionaries)
+  # ─────────────────────────────────────────────
+  - package-ecosystem: "npm"
+    directory: "/angular-translate"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "09:00"
+      timezone: "Asia/Kolkata"
+    open-pull-requests-limit: 10
+    labels:
+      - "dependencies"
+      - "angular-translate"
+      - "npm"
+    commit-message:
+      prefix: "chore(deps)"
+      prefix-development: "chore(dev-deps)"
+      include: "scope"
+    reviewers: []
+    groups:
+      angular-core:
+        patterns:
+          - "@angular/*"
+          - "@angular-devkit/*"
+        update-types:
+          - "minor"
+          - "patch"
+      ngx-translate:
+        patterns:
+          - "@ngx-translate/*"
+        update-types:
+          - "minor"
+          - "patch"
+      testing:
+        patterns:
+          - "vitest"
+          - "@vitest/*"
+        update-types:
+          - "minor"
+          - "patch"
+
+  # ─────────────────────────────────────────────
+  # 4. angular-i18-next-demo (i18next Ecosystem)
+  # ─────────────────────────────────────────────
+  - package-ecosystem: "npm"
+    directory: "/angular-i18-next-demo"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "09:00"
+      timezone: "Asia/Kolkata"
+    open-pull-requests-limit: 10
+    labels:
+      - "dependencies"
+      - "angular-i18-next-demo"
+      - "npm"
+    commit-message:
+      prefix: "chore(deps)"
+      prefix-development: "chore(dev-deps)"
+      include: "scope"
+    reviewers: []
+    groups:
+      angular-core:
+        patterns:
+          - "@angular/*"
+          - "@angular-devkit/*"
+        update-types:
+          - "minor"
+          - "patch"
+      i18next:
+        patterns:
+          - "i18next"
+          - "i18next-*"
+          - "angular-i18next"
+        update-types:
+          - "minor"
+          - "patch"
+      testing:
+        patterns:
+          - "vitest"
+          - "@vitest/*"
+        update-types:
+          - "minor"
+          - "patch"
+
+  # ─────────────────────────────────────────────
+  # 5. GitHub Actions (CI/CD workflows)
+  # ─────────────────────────────────────────────
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "09:00"
+      timezone: "Asia/Kolkata"
+    open-pull-requests-limit: 5
+    labels:
+      - "dependencies"
+      - "github-actions"
+    commit-message:
+      prefix: "chore(ci)"
+      include: "scope"
