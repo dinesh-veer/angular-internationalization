@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Architecture | Angular Internationalization</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<header>
+    <a href="index.html" class="logo">🌐 Angular i18n</a>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="projects.html">Projects</a>
+        <a href="architecture.html" class="active">Architecture</a>
+        <a href="installation.html">Installation</a>
+        <a href="angular-i18n-example.html">Native i18n</a>
+        <a href="ngx-translate-demo.html">ngx-translate</a>
+        <a href="angular-translate.html">angular-translate</a>
+        <a href="angular-i18-next-demo.html">i18next</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <div class="hero-content">
+        <h1>Architecture & Design Patterns</h1>
+        <p>In-depth architectural comparison of Build-Time vs. Runtime Internationalization in modern Angular applications.</p>
+    </div>
+</section>
+
+<section class="content">
+    <h1>The Two Fundamental Paradigms</h1>
+    <p>
+        Internationalization in web applications falls into two primary architectural models:
+        <strong>Compile-Time String Inlining</strong> and <strong>Runtime In-Memory Translation</strong>.
+    </p>
+
+    <h2>1. Compile-Time Inlining Architecture (`@angular/localize`)</h2>
+    <p>
+        In this model, translations are replaced directly by the Angular compiler during the build step.
+        No translation lookup dictionary or translation service is shipped to the client browser.
+    </p>
+
+    <pre>
+┌────────────────────────────────────────────────────────┐
+│                   BUILD STEP (esbuild)                 │
+│                                                        │
+│   Source Code + HTML Templates                         │
+│        │                                               │
+│        ├── + messages.en.xlf ──► dist/.../browser/en/  │
+│        ├── + messages.de.xlf ──► dist/.../browser/de/  │
+│        └── + messages.mr.xlf ──► dist/.../browser/mr/  │
+└────────────────────────────────────────────────────────┘
+
+Client Browser Request:
+  GET /de/ ──────► Serves German bundle with inlined strings
+  GET /en/ ──────► Serves English bundle with inlined strings
+</pre>
+
+    <div class="info-box">
+        <h3>Architectural Benefits of Compile-Time i18n:</h3>
+        <ul>
+            <li><strong>Minimal Bundle Size:</strong> Users only download the translations for their active language.</li>
+            <li><strong>Zero Execution Overhead:</strong> Strings are plain JavaScript string constants; no parsing or dictionary lookups occur.</li>
+            <li><strong>Native SEO Optimization:</strong> Distinct URLs per language (e.g. <code>mysite.com/de/</code>) adhere to Google's multilingual indexing best practices.</li>
+        </ul>
+    </div>
+
+    <h2>2. Runtime Translation Architecture (`ngx-translate` & `i18next`)</h2>
+    <p>
+        In this model, a single application bundle is shipped to all users regardless of language.
+        Translations are stored as separate JSON files or in-memory dictionaries and resolved dynamically at runtime using Angular Pipes or Signals.
+    </p>
+
+    <pre>
+┌────────────────────────────────────────────────────────┐
+│                      CLIENT RUNTIME                    │
+│                                                        │
+│   Single App Bundle (dist/.../browser/)                │
+│        │                                               │
+│        ├── User selects "German"                       │
+│        ├── Fetch /assets/i18n/de.json via HTTP         │
+│        └── TranslatePipe updates DOM via Angular CD    │
+└────────────────────────────────────────────────────────┘
+</pre>
+
+    <div class="info-box">
+        <h3>Architectural Benefits of Runtime i18n:</h3>
+        <ul>
+            <li><strong>Instant Switching:</strong> Language changes occur dynamically in-memory without a page reload or state loss.</li>
+            <li><strong>Single Deployment:</strong> Only one production folder is deployed on web servers.</li>
+            <li><strong>Dynamic Content:</strong> Easily load new translation keys from external CMS APIs at runtime without rebuilding the Angular application.</li>
+        </ul>
+    </div>
+
+    <h2>Summary: When to Use Which Architecture</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Use Case</th>
+                <th>Recommended Model</th>
+                <th>Project Reference</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Public corporate site, e-commerce, content publishing with SEO requirements</td>
+                <td><strong>Build-Time / Native i18n</strong></td>
+                <td><code>angular-i18n-example</code></td>
+            </tr>
+            <tr>
+                <td>Authenticated portal, SaaS dashboard, user settings with dropdown language picker</td>
+                <td><strong>Runtime Dynamic (HTTP)</strong></td>
+                <td><code>ngx-translate-demo</code></td>
+            </tr>
+            <tr>
+                <td>Mobile app (Capacitor/Cordova), offline PWA, kiosk display</td>
+                <td><strong>Runtime Bundled</strong></td>
+                <td><code>angular-translate</code></td>
+            </tr>
+            <tr>
+                <td>Multi-framework enterprise ecosystem (Angular + React/Vue microfrontends)</td>
+                <td><strong>i18next Ecosystem</strong></td>
+                <td><code>angular-i18-next-demo</code></td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+<footer>
+    <p>© <span id="footerYear">2026</span> Dinesh Veer</p>
+    <p>Angular Internationalization Showcase Documentation</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

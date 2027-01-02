@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Angular Internationalization (i18n) Documentation</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<header>
+    <a href="index.html" class="logo">
+        🌐 Angular i18n
+    </a>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="projects.html">Projects</a>
+        <a href="architecture.html">Architecture</a>
+        <a href="installation.html">Installation</a>
+        <a href="angular-i18n-example.html">Native i18n</a>
+        <a href="ngx-translate-demo.html">ngx-translate</a>
+        <a href="angular-translate.html">angular-translate</a>
+        <a href="angular-i18-next-demo.html">i18next</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <div class="hero-content">
+        <h1>Angular Internationalization Showcase</h1>
+        <p>
+            Complete practical reference for internationalization (i18n) and localization (l10n) in Angular,
+            migrated to <strong>Angular 22.2.6</strong> with standalone components, Application Builder (Vite/esbuild), and Vitest.
+        </p>
+        <a class="btn" href="projects.html">Explore Projects</a>
+        <a class="btn secondary" href="architecture.html">View Architecture</a>
+    </div>
+</section>
+
+<section class="content">
+    <h1>Showcase Overview</h1>
+    <p>
+        Internationalization in Angular can be achieved through different paradigms depending on whether your application requires
+        <strong>build-time compile-inlined translations</strong> for peak performance, or <strong>runtime dynamic in-memory switching</strong>
+        without page reloads.
+    </p>
+    <p>
+        This repository provides working, fully tested Angular 22 implementations of all major approaches:
+    </p>
+</section>
+
+<section class="cards">
+    <div class="card">
+        <span class="badge buildtime">Build-Time i18n</span>
+        <h2>1. Angular Native i18n</h2>
+        <p><strong>`angular-i18n-example`</strong></p>
+        <p>Uses Angular's official built-in compile-time localization engine (`@angular/localize`).</p>
+        <ul>
+            <li>✔ Zero runtime translation overhead</li>
+            <li>✔ Industry-standard XLIFF format (`.xlf`)</li>
+            <li>✔ Multi-locale outputs (`/en/`, `/de/`, `/mr/`)</li>
+            <li>✔ Automatic base-href sub-path routing</li>
+            <li>✔ Standalone components + Vitest</li>
+        </ul>
+        <a class="link" href="angular-i18n-example.html">Read Native Guide →</a>
+        <div style="margin-top: 10px;">
+            <a class="btn secondary" style="padding: 6px 14px; font-size: 0.85rem;" href="../angular-i18n-example/docs/index.html">📂 Project Docs &rarr;</a>
+        </div>
+    </div>
+
+    <div class="card">
+        <span class="badge runtime">Runtime Dynamic</span>
+        <h2>2. ngx-translate (HTTP Loader)</h2>
+        <p><strong>`ngx-translate-demo`</strong></p>
+        <p>Uses `@ngx-translate/core` and `@ngx-translate/http-loader` for instant in-memory switching.</p>
+        <ul>
+            <li>✔ Instant language switching (no reload)</li>
+            <li>✔ JSON translation files (`assets/i18n/*.json`)</li>
+            <li>✔ Standalone `provideTranslateService()`</li>
+            <li>✔ Reactive Signals (`currentLang()`)</li>
+            <li>✔ Bootstrap 5 UI form demo</li>
+        </ul>
+        <a class="link" href="ngx-translate-demo.html">Read ngx-translate Guide →</a>
+        <div style="margin-top: 10px;">
+            <a class="btn secondary" style="padding: 6px 14px; font-size: 0.85rem;" href="../ngx-translate-demo/docs/index.html">📂 Project Docs &rarr;</a>
+        </div>
+    </div>
+
+    <div class="card">
+        <span class="badge runtime">Runtime Bundled</span>
+        <h2>3. angular-translate (In-Memory)</h2>
+        <p><strong>`angular-translate`</strong></p>
+        <p>Uses `@ngx-translate/core` with bundled TypeScript dictionaries for zero-network overhead.</p>
+        <ul>
+            <li>✔ Real-time language switching (no reload)</li>
+            <li>✔ Bundled TypeScript dictionaries (`src/i18n/*.ts`)</li>
+            <li>✔ Zero HTTP network requests at runtime</li>
+            <li>✔ English, Traditional Chinese & Simplified Chinese</li>
+            <li>✔ Standalone components + Vitest</li>
+        </ul>
+        <a class="link" href="angular-translate.html">Read Bundled Guide →</a>
+        <div style="margin-top: 10px;">
+            <a class="btn secondary" style="padding: 6px 14px; font-size: 0.85rem;" href="../angular-translate/docs/index.html">📂 Project Docs &rarr;</a>
+        </div>
+    </div>
+
+    <div class="card">
+        <span class="badge runtime">i18next Ecosystem</span>
+        <h2>4. angular-i18next</h2>
+        <p><strong>`angular-i18-next-demo`</strong></p>
+        <p>Integrates the rich `i18next` ecosystem with browser language detection and plugin support.</p>
+        <ul>
+            <li>✔ Instant in-memory language switching</li>
+            <li>✔ Browser language auto-detector</li>
+            <li>✔ Mature i18next plugins & tooling</li>
+            <li>✔ Formatted parameters & pluralization</li>
+            <li>✔ Standalone components + Vitest</li>
+        </ul>
+        <a class="link" href="angular-i18-next-demo.html">Read i18next Guide →</a>
+        <div style="margin-top: 10px;">
+            <a class="btn secondary" style="padding: 6px 14px; font-size: 0.85rem;" href="../angular-i18-next-demo/docs/index.html">📂 Project Docs &rarr;</a>
+        </div>
+    </div>
+</section>
+
+<section class="content">
+    <h2>Architectural Comparison</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Feature</th>
+                <th>1. Angular Native (`@angular/localize`)</th>
+                <th>2. ngx-translate (HTTP)</th>
+                <th>3. angular-translate (Bundled)</th>
+                <th>4. angular-i18next</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Translation Mode</strong></td>
+                <td>Compile-Time / Build-Time</td>
+                <td>Runtime (Async HTTP)</td>
+                <td>Runtime (Synchronous)</td>
+                <td>Runtime (Async/Sync)</td>
+            </tr>
+            <tr>
+                <td><strong>Language Switch</strong></td>
+                <td>Full Page Reload (to `/<locale>/`)</td>
+                <td>Instant (No reload)</td>
+                <td>Instant (No reload)</td>
+                <td>Instant (No reload)</td>
+            </tr>
+            <tr>
+                <td><strong>File Format</strong></td>
+                <td>XLIFF (`.xlf`, `.xlf2`)</td>
+                <td>JSON (`.json`)</td>
+                <td>TypeScript (`.ts`)</td>
+                <td>JSON (`.json`)</td>
+            </tr>
+            <tr>
+                <td><strong>Runtime Library Size</strong></td>
+                <td>0 KB (compiled in bundle)</td>
+                <td>~15 KB</td>
+                <td>~12 KB + dictionaries</td>
+                <td>~25 KB</td>
+            </tr>
+            <tr>
+                <td><strong>Dev Server (`ng serve`)</strong></td>
+                <td>One locale per instance</td>
+                <td>All locales live</td>
+                <td>All locales live</td>
+                <td>All locales live</td>
+            </tr>
+            <tr>
+                <td><strong>Angular Version</strong></td>
+                <td>22.2.6 (Vite / Standalone)</td>
+                <td>22.2.6 (Vite / Standalone)</td>
+                <td>22.2.6 (Vite / Standalone)</td>
+                <td>22.2.6 (Vite / Standalone)</td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+<section class="content">
+    <h2>Technology Stack</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Component</th>
+                <th>Specification</th>
+                <th>Purpose</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Angular Core</strong></td>
+                <td>`^22.2.0`</td>
+                <td>Modern frontend framework with Signals and standalone components</td>
+            </tr>
+            <tr>
+                <td><strong>Angular Build / CLI</strong></td>
+                <td>`22.2.6`</td>
+                <td>Next-generation Application Builder powered by Vite and esbuild</td>
+            </tr>
+            <tr>
+                <td><strong>TypeScript</strong></td>
+                <td>`~6.0.2`</td>
+                <td>Strongly-typed language compiler</td>
+            </tr>
+            <tr>
+                <td><strong>Test Runner</strong></td>
+                <td>`Vitest ^5.0.0`</td>
+                <td>Fast unit test runner replacing legacy Karma</td>
+            </tr>
+            <tr>
+                <td><strong>Node.js Compatibility</strong></td>
+                <td>`v22.22.3+`, `v24.15.0+`, `v26+`</td>
+                <td>Includes `patch-node.cjs` to run on any Node 24.x environment</td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+<section class="content">
+    <h2>Repository Directory Structure</h2>
+    <pre>angular-internationalization/
+├── angular-i18n-example/      # 1. Native Angular Compile-Time i18n
+│   ├── src/translate/         # XLIFF translation files (messages.de.xlf, messages.mr.xlf)
+│   ├── angular.json           # Project i18n block + localize build configs
+│   └── package.json           # npm run build / npm run serve:all
+│
+├── ngx-translate-demo/        # 2. Runtime ngx-translate with HTTP Loader
+│   ├── src/assets/i18n/       # JSON translation files (en.json, de.json)
+│   ├── src/app/app.config.ts  # provideTranslateService() & provideTranslateHttpLoader()
+│   └── src/app/app.component  # Signal-based active language switcher
+│
+├── angular-translate/         # 3. Runtime ngx-translate with Bundled TypeScript Modules
+│   ├── src/i18n/              # TypeScript dictionaries (en-US.ts, zh-tw.ts, zh-cn.ts)
+│   └── src/app/components/    # In-memory translation select menu
+│
+├── angular-i18-next-demo/     # 4. Runtime translation using angular-i18next
+│   ├── src/assets/locale/     # JSON locale files (en.translation.json, el.translation.json)
+│   └── src/app/header/        # i18next language detector and switcher
+│
+├── docs/                      # Documentation site (HTML, CSS, JS)
+└── README.md                  # Showcase repository guide</pre>
+</section>
+
+<section class="content">
+    <h2>Quick Start</h2>
+    <p>To run any of the projects, clone the repository and navigate into the target folder:</p>
+    <pre><code># 1. Clone repository
+git clone https://github.com/dinesh-veer/angular-internationalization.git
+cd angular-internationalization
+
+# 2. Example: Run ngx-translate-demo (Real-time language switching)
+cd ngx-translate-demo
+npm install
+npm start
+# Open http://localhost:4200
+
+# 3. Example: Run angular-i18n-example (Native multi-locale preview)
+cd ../angular-i18n-example
+npm install
+npm run serve:all
+# Open http://localhost:4200/en/</code></pre>
+</section>
+
+<footer>
+    <p>© <span id="footerYear">2026</span> Dinesh Veer</p>
+    <p>Angular Internationalization Showcase Documentation</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

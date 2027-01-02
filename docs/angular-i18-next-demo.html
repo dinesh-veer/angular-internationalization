@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>i18next Guide | Angular Internationalization</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<header>
+    <a href="index.html" class="logo">🌐 Angular i18n</a>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="projects.html">Projects</a>
+        <a href="architecture.html">Architecture</a>
+        <a href="installation.html">Installation</a>
+        <a href="angular-i18n-example.html">Native i18n</a>
+        <a href="ngx-translate-demo.html">ngx-translate</a>
+        <a href="angular-translate.html">angular-translate</a>
+        <a href="angular-i18-next-demo.html" class="active">i18next</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <div class="hero-content">
+        <h1>angular-i18-next-demo</h1>
+        <p>Enterprise internationalization using the standard i18next ecosystem with browser language detection and reactive Angular 22 bindings.</p>
+        <div style="margin-top: 15px;">
+            <a class="btn" href="../angular-i18-next-demo/docs/index.html">📂 Open Standalone Project Documentation &rarr;</a>
+        </div>
+    </div>
+</section>
+
+<section class="content">
+    <h1>Project Overview</h1>
+    <p>
+        <strong>`angular-i18-next-demo`</strong> demonstrates integration with the industry-standard <strong>i18next</strong> library.
+        This approach is widely used in enterprise organizations with multi-framework micro-frontends (Angular, React, Vue, Node.js)
+        that require shared translation files and tooling.
+    </p>
+
+    <div class="info-box">
+        <p><strong>Supported Languages:</strong></p>
+        <ul>
+            <li><strong>English (`en`)</strong>: Loaded from <code>src/assets/locale/en.translation.json</code></li>
+            <li><strong>Greek (`el`)</strong>: Loaded from <code>src/assets/locale/el.translation.json</code></li>
+        </ul>
+    </div>
+
+    <h2>How It Works</h2>
+    <ol>
+        <li>
+            <strong>i18next Initialization:</strong> The app initializes `i18next` with `i18next-http-backend` and `i18next-browser-languagedetector` during app bootstrap.
+        </li>
+
+        <li>
+            <strong>JSON Locale Files:</strong> Structured namespaced JSON files:
+            <pre><code>// src/assets/locale/en.translation.json
+{
+  "title": "Angular i18next Demo",
+  "welcome": "Welcome to our multi-language application",
+  "header": {
+    "home": "Home",
+    "about": "About Us",
+    "contact": "Contact"
+  }
+}</code></pre>
+        </li>
+
+        <li>
+            <strong>Reactive Template Binding:</strong> Templates bind translations using the `i18next` pipe:
+            <pre><code>&lt;h1&gt;{{ 'title' | i18next }}&lt;/h1&gt;
+&lt;p&gt;{{ 'welcome' | i18next }}&lt;/p&gt;</code></pre>
+        </li>
+
+        <li>
+            <strong>Language Change API:</strong> The header component triggers language changes dynamically:
+            <pre><code>changeLanguage(lang: string) {
+  this.i18NextService.changeLanguage(lang);
+}</code></pre>
+        </li>
+    </ol>
+
+    <h2>Key Advantages of the i18next Approach</h2>
+    <ul>
+        <li><strong>Cross-Platform Consistency:</strong> Use the identical translation schema and tools across Angular and React/Vue/Mobile applications.</li>
+        <li><strong>Auto-Detection:</strong> Native browser language detection, cookies, and localStorage support.</li>
+        <li><strong>Advanced Features:</strong> Built-in support for complex pluralization, gender-based translations, nesting, and formatting.</li>
+    </ul>
+
+    <h2>Running the Project</h2>
+    <pre><code>cd angular-i18-next-demo
+npm install
+npm start</code></pre>
+    <p>Navigate to <code>http://localhost:4200/</code> to see live language switching between English and Greek.</p>
+
+    <h2>Production Build</h2>
+    <pre><code>npm run build</code></pre>
+
+    <h2>Running Unit Tests</h2>
+    <pre><code>npm test -- --watch=false</code></pre>
+</section>
+
+<footer>
+    <p>© <span id="footerYear">2026</span> Dinesh Veer</p>
+    <p>Angular Internationalization Showcase Documentation</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

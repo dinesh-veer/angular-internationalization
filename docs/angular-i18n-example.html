@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Native i18n Guide | Angular Internationalization</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<header>
+    <a href="index.html" class="logo">🌐 Angular i18n</a>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="projects.html">Projects</a>
+        <a href="architecture.html">Architecture</a>
+        <a href="installation.html">Installation</a>
+        <a href="angular-i18n-example.html" class="active">Native i18n</a>
+        <a href="ngx-translate-demo.html">ngx-translate</a>
+        <a href="angular-translate.html">angular-translate</a>
+        <a href="angular-i18-next-demo.html">i18next</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <div class="hero-content">
+        <h1>angular-i18n-example</h1>
+        <p>Angular Official Built-In Internationalization (`@angular/localize`) with compile-time translation inlining and multi-locale builds.</p>
+        <div style="margin-top: 15px;">
+            <a class="btn" href="../angular-i18n-example/docs/index.html">📂 Open Standalone Project Documentation &rarr;</a>
+        </div>
+    </div>
+</section>
+
+<section class="content">
+    <h1>Project Overview</h1>
+    <p>
+        <strong>`angular-i18n-example`</strong> demonstrates Angular's native internationalization system.
+        Unlike runtime translation libraries, Angular compiles translations directly into the application code during the build process.
+    </p>
+
+    <div class="info-box">
+        <p><strong>Supported Locales:</strong></p>
+        <ul>
+            <li><strong>English (`en`)</strong>: Default source locale with base URL `/en/`.</li>
+            <li><strong>German (`de`)</strong>: Translated via `src/translate/messages.de.xlf` with base URL `/de/`.</li>
+            <li><strong>Marathi (`mr`)</strong>: Translated via `src/translate/messages.mr.xlf` with base URL `/mr/`.</li>
+        </ul>
+    </div>
+
+    <h2>How It Works</h2>
+    <ol>
+        <li>
+            <strong>Template Marking:</strong> Text strings in HTML templates are marked with the <code>i18n</code> attribute:
+            <pre><code>&lt;h1 i18n="@@title"&gt;
+  Localization Demo in Angular using i18n
+&lt;/h1&gt;
+&lt;h3 i18n="@@myName"&gt;
+  Hello, My name is Dinesh
+&lt;/h3&gt;</code></pre>
+            The <code>@@title</code> and <code>@@myName</code> prefixes define custom message IDs that match translations in XLIFF files.
+        </li>
+
+        <li>
+            <strong>Message Extraction:</strong> Running <code>npm run extract-i18n</code> extracts all marked strings into standard XLIFF (`.xlf`) files.
+        </li>
+
+        <li>
+            <strong>Compile-Time Build:</strong> When running <code>npm run build</code>, the Angular Application Builder compiles three independent production bundles:
+            <pre>dist/angular-i18n-example/browser/
+├── en/   # English application bundle (&lt;base href="/en/"&gt;)
+├── de/   # German application bundle (&lt;base href="/de/"&gt;)
+└── mr/   # Marathi application bundle (&lt;base href="/mr/"&gt;)</pre>
+        </li>
+    </ol>
+
+    <h2>Why Runtime Language Change Requires a Page Reload</h2>
+    <div class="warning-box">
+        <p>
+            <strong>Core Concept:</strong> Because each language is inlined into a separate compiled JavaScript bundle,
+            switching languages in Angular native i18n <strong>cannot happen dynamically in-memory without a page reload</strong>.
+        </p>
+        <p>
+            The language buttons in <code>app.component.html</code> perform an HTTP redirect:
+        </p>
+        <pre><code>&lt;ng-container *ngFor="let language of languageList"&gt;
+  &lt;a href="/{{language.code}}/"&gt;&lt;button class="button"&gt;{{language.label}}&lt;/button&gt;&lt;/a&gt;
+&lt;/ng-container&gt;</code></pre>
+        <p>
+            Clicking <strong>German</strong> directs the browser to <code>/de/</code>, loading the German compiled bundle.
+        </p>
+    </div>
+
+    <h2>`angular.json` Configuration</h2>
+    <pre><code>{
+  "projects": {
+    "angular-i18n-example": {
+      "i18n": {
+        "sourceLocale": {
+          "code": "en",
+          "baseHref": "/en/"
+        },
+        "locales": {
+          "de": {
+            "translation": "src/translate/messages.de.xlf",
+            "baseHref": "/de/"
+          },
+          "mr": {
+            "translation": "src/translate/messages.mr.xlf",
+            "baseHref": "/mr/"
+          }
+        }
+      },
+      "architect": {
+        "build": {
+          "builder": "@angular/build:application",
+          "options": {
+            "browser": "src/main.ts",
+            "polyfills": ["zone.js", "@angular/localize/init"],
+            "localize": true
+          }
+        }
+      }
+    }
+  }
+}</code></pre>
+
+    <h2>Running the Project</h2>
+
+    <h3>1. Multi-Locale Preview (Recommended)</h3>
+    <p>To preview all three languages with active language switching:</p>
+    <pre><code>cd angular-i18n-example
+npm install
+npm run serve:all</code></pre>
+    <p>Open <code>http://localhost:4200/en/</code> in your browser. Clicking the buttons will navigate seamlessly between <code>/en/</code>, <code>/de/</code>, and <code>/mr/</code>.</p>
+
+    <h3>2. Development Mode (`ng serve`)</h3>
+    <pre><code># Default development server (English on /)
+npm start
+
+# Or serve specific language configurations:
+npm run start:en   # English on port 4200
+npm run start:de   # German on port 4201
+npm run start:mr   # Marathi on port 4202</code></pre>
+
+    <h3>3. Extracting Translations</h3>
+    <pre><code>npm run extract-i18n</code></pre>
+
+    <h3>4. Running Unit Tests</h3>
+    <pre><code>npm test -- --watch=false</code></pre>
+</section>
+
+<footer>
+    <p>© <span id="footerYear">2026</span> Dinesh Veer</p>
+    <p>Angular Internationalization Showcase Documentation</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

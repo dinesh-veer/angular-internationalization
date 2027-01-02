@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>angular-translate Guide | Angular Internationalization</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<header>
+    <a href="index.html" class="logo">🌐 Angular i18n</a>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="projects.html">Projects</a>
+        <a href="architecture.html">Architecture</a>
+        <a href="installation.html">Installation</a>
+        <a href="angular-i18n-example.html">Native i18n</a>
+        <a href="ngx-translate-demo.html">ngx-translate</a>
+        <a href="angular-translate.html" class="active">angular-translate</a>
+        <a href="angular-i18-next-demo.html">i18next</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <div class="hero-content">
+        <h1>angular-translate</h1>
+        <p>In-memory bundled runtime translation in Angular 22 using `@ngx-translate/core` with zero network overhead.</p>
+        <div style="margin-top: 15px;">
+            <a class="btn" href="../angular-translate/docs/index.html">📂 Open Standalone Project Documentation &rarr;</a>
+        </div>
+    </div>
+</section>
+
+<section class="content">
+    <h1>Project Overview</h1>
+    <p>
+        <strong>`angular-translate`</strong> showcases an alternative runtime approach where translation dictionaries
+        are compiled directly into the application bundle as TypeScript modules.
+        This provides <strong>instant, in-place language switching</strong> with <strong>zero HTTP network calls</strong> at runtime.
+    </p>
+
+    <div class="info-box">
+        <p><strong>Supported Languages:</strong></p>
+        <ul>
+            <li><strong>English (`en`)</strong>: Loaded from <code>src/i18n/en-US.ts</code></li>
+            <li><strong>Traditional Chinese (`zh-tw`)</strong>: Loaded from <code>src/i18n/zh-tw.ts</code></li>
+            <li><strong>Simplified Chinese (`zh-cn`)</strong>: Loaded from <code>src/i18n/zh-cn.ts</code></li>
+        </ul>
+    </div>
+
+    <h2>How It Works</h2>
+    <ol>
+        <li>
+            <strong>Typed TypeScript Dictionaries:</strong> Translations are exported as standard TypeScript objects:
+            <pre><code>// src/i18n/en-US.ts
+export default {
+  'lang': 'Language',
+  'lang.en': 'English',
+  'lang.zh-tw': 'Traditional Chinese',
+  'lang.zh-cn': 'Simplified Chinese',
+  'hello': 'Hello!',
+  'name': 'My name is {{value}}'
+};</code></pre>
+        </li>
+
+        <li>
+            <strong>Registering In-Memory Translations:</strong> In <code>app.component.ts</code>, translations are registered directly with the <code>TranslateService</code> without an asynchronous HTTP loader:
+            <pre><code>import { Component } from '@angular/core';
+import { TranslateService } from '@ngx-translate/core';
+import en_US from '../i18n/en-US';
+import zh_ZH from '../i18n/zh-tw';
+import zh_CN from '../i18n/zh-cn';
+
+@Component({
+  selector: 'app-root',
+  standalone: true,
+  imports: [ExampleComponent],
+  templateUrl: './app.component.html'
+})
+export class AppComponent {
+  constructor(private translate: TranslateService) {
+    translate.setTranslation('en', en_US);
+    translate.setTranslation('zh-tw', zh_ZH);
+    translate.setTranslation('zh-cn', zh_CN);
+
+    translate.setFallbackLang('en');
+    translate.use('en');
+  }
+}</code></pre>
+        </li>
+
+        <li>
+            <strong>Dynamic Parameter Injection:</strong> The example component demonstrates passing dynamic interpolation parameters to translations:
+            <pre><code>&lt;!-- Renders: "My name is Robby" --&gt;
+&lt;div [innerHTML]="'name' | translate:param"&gt;&lt;/div&gt;</code></pre>
+        </li>
+    </ol>
+
+    <h2>Key Advantages of This Approach</h2>
+    <ul>
+        <li><strong>Zero Network Dependency:</strong> Translations are always available instantly, even offline in Progressive Web Apps (PWAs).</li>
+        <li><strong>No HTTP Loader:</strong> Removes the need for <code>@ngx-translate/http-loader</code> or managing asynchronous loading spinners for translation files.</li>
+        <li><strong>Type Safety:</strong> Translation files benefit from TypeScript compilation and syntax checking.</li>
+    </ul>
+
+    <h2>Running the Project</h2>
+    <pre><code>cd angular-translate
+npm install
+npm start</code></pre>
+    <p>Navigate to <code>http://localhost:4200/</code>. Switch between English, Traditional Chinese, and Simplified Chinese via the select menu.</p>
+
+    <h2>Production Build</h2>
+    <pre><code>npm run build</code></pre>
+
+    <h2>Running Unit Tests</h2>
+    <pre><code>npm test -- --watch=false</code></pre>
+</section>
+
+<footer>
+    <p>© <span id="footerYear">2026</span> Dinesh Veer</p>
+    <p>Angular Internationalization Showcase Documentation</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

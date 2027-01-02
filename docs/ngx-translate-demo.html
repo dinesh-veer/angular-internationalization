@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ngx-translate Guide | Angular Internationalization</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<header>
+    <a href="index.html" class="logo">🌐 Angular i18n</a>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="projects.html">Projects</a>
+        <a href="architecture.html">Architecture</a>
+        <a href="installation.html">Installation</a>
+        <a href="angular-i18n-example.html">Native i18n</a>
+        <a href="ngx-translate-demo.html" class="active">ngx-translate</a>
+        <a href="angular-translate.html">angular-translate</a>
+        <a href="angular-i18-next-demo.html">i18next</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <div class="hero-content">
+        <h1>ngx-translate-demo</h1>
+        <p>Runtime dynamic internationalization in Angular 22 using `@ngx-translate/core` and `@ngx-translate/http-loader` with instant in-memory language switching.</p>
+        <div style="margin-top: 15px;">
+            <a class="btn" href="../ngx-translate-demo/docs/index.html">📂 Open Standalone Project Documentation &rarr;</a>
+        </div>
+    </div>
+</section>
+
+<section class="content">
+    <h1>Project Overview</h1>
+    <p>
+        <strong>`ngx-translate-demo`</strong> demonstrates how to achieve <strong>instant runtime language switching</strong> without reloading the browser page.
+        Translations are stored as separate JSON files and loaded asynchronously over HTTP on demand.
+    </p>
+
+    <div class="info-box">
+        <p><strong>Supported Languages:</strong></p>
+        <ul>
+            <li><strong>English (`en`)</strong>: Loaded from <code>src/assets/i18n/en.json</code></li>
+            <li><strong>German (`de`)</strong>: Loaded from <code>src/assets/i18n/de.json</code></li>
+        </ul>
+    </div>
+
+    <h2>How It Works</h2>
+    <ol>
+        <li>
+            <strong>Standalone Configuration:</strong> In Angular 22, the service and HTTP loader are configured using the modern <code>provideTranslateService()</code> API in <code>src/app/app.config.ts</code>:
+            <pre><code>import { ApplicationConfig, provideZoneChangeDetection } from '@angular/core';
+import { provideHttpClient } from '@angular/common/http';
+import { provideTranslateService } from '@ngx-translate/core';
+import { provideTranslateHttpLoader } from '@ngx-translate/http-loader';
+
+export const appConfig: ApplicationConfig = {
+  providers: [
+    provideZoneChangeDetection({ eventCoalescing: true }),
+    provideHttpClient(),
+    provideTranslateService({
+      fallbackLang: 'en',
+      lang: 'en',
+      loader: provideTranslateHttpLoader({
+        prefix: './assets/i18n/',
+        suffix: '.json'
+      })
+    })
+  ]
+};</code></pre>
+        </li>
+
+        <li>
+            <strong>JSON Translation Dictionaries:</strong> Translations are structured as straightforward key-value JSON pairs:
+            <pre><code>// src/assets/i18n/en.json
+{
+  "Sitetitle": "User Registration",
+  "Name": "Full Name",
+  "Email": "Email Address",
+  "Submit": "Submit Form"
+}
+
+// src/assets/i18n/de.json
+{
+  "Sitetitle": "Benutzerregistrierung",
+  "Name": "Vollständiger Name",
+  "Email": "E-Mail-Adresse",
+  "Submit": "Formular Absenden"
+}</code></pre>
+        </li>
+
+        <li>
+            <strong>Reactive Template Pipe & Signal:</strong> The component imports <code>TranslatePipe</code> and binds the active language using Angular 22's Signal:
+            <pre><code>&lt;nav class="navbar navbar-dark bg-primary"&gt;
+  &lt;a class="navbar-brand"&gt;{{ 'Sitetitle' | translate }}&lt;/a&gt;
+  &lt;select #selectedLang (change)="switchLang(selectedLang.value)"&gt;
+    &lt;option *ngFor="let language of translate.getLangs()"
+      [value]="language"
+      [selected]="language === translate.currentLang()"&gt;
+      {{ language }}
+    &lt;/option&gt;
+  &lt;/select&gt;
+&lt;/nav&gt;</code></pre>
+        </li>
+
+        <li>
+            <strong>Instant In-Memory Switching:</strong> Switching language invokes <code>this.translate.use(lang)</code> which immediately translates all visible strings on the screen without reloading:
+            <pre><code>switchLang(lang: string) {
+  this.translate.use(lang);
+}</code></pre>
+        </li>
+    </ol>
+
+    <h2>Running the Project</h2>
+    <pre><code>cd ngx-translate-demo
+npm install
+npm start</code></pre>
+    <p>Navigate to <code>http://localhost:4200/</code>. Select German or English from the navbar dropdown to observe real-time translation.</p>
+
+    <h2>Production Build</h2>
+    <pre><code>npm run build</code></pre>
+
+    <h2>Running Unit Tests</h2>
+    <pre><code>npm test -- --watch=false</code></pre>
+</section>
+
+<footer>
+    <p>© <span id="footerYear">2026</span> Dinesh Veer</p>
+    <p>Angular Internationalization Showcase Documentation</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projects | Angular Internationalization</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<header>
+    <a href="index.html" class="logo">🌐 Angular i18n</a>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="projects.html" class="active">Projects</a>
+        <a href="architecture.html">Architecture</a>
+        <a href="installation.html">Installation</a>
+        <a href="angular-i18n-example.html">Native i18n</a>
+        <a href="ngx-translate-demo.html">ngx-translate</a>
+        <a href="angular-translate.html">angular-translate</a>
+        <a href="angular-i18-next-demo.html">i18next</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <div class="hero-content">
+        <h1>Projects & Functionality</h1>
+        <p>Detailed guide covering the technical functionality, code structure, and use cases for each project in the repository.</p>
+    </div>
+</section>
+
+<section class="content">
+    <h1>Available Implementations</h1>
+    <p>
+        Every project in this repository demonstrates a distinct approach to Angular internationalization,
+        migrated to <strong>Angular 22.2.6</strong>, featuring standalone components and the modern Application Builder.
+    </p>
+</section>
+
+<section class="cards">
+    <div class="card">
+        <span class="badge buildtime">Build-Time</span>
+        <h2>1. angular-i18n-example</h2>
+        <p><strong>Angular Official Native Localization</strong></p>
+        <p>Uses compile-time string inlining with `@angular/localize` and standard XLIFF translation files.</p>
+        <ul>
+            <li><strong>How it translates:</strong> Replaces strings at build time directly in JavaScript.</li>
+            <li><strong>Language Switching:</strong> Redirects browser between `/<locale>/` paths (`/en/`, `/de/`, `/mr/`).</li>
+            <li><strong>Translation format:</strong> `messages.de.xlf`, `messages.mr.xlf`.</li>
+            <li><strong>Best For:</strong> High-traffic, SEO-critical public sites and enterprise apps where zero runtime overhead is required.</li>
+        </ul>
+        <a class="link" href="angular-i18n-example.html">Explore angular-i18n-example →</a>
+        <div style="margin-top: 10px;">
+            <a class="btn secondary" style="padding: 6px 14px; font-size: 0.85rem;" href="../angular-i18n-example/docs/index.html">📂 Standalone Project Docs &rarr;</a>
+        </div>
+    </div>
+
+    <div class="card">
+        <span class="badge runtime">Runtime Dynamic</span>
+        <h2>2. ngx-translate-demo</h2>
+        <p><strong>Dynamic JSON HTTP Translation</strong></p>
+        <p>Loads JSON translations on demand over HTTP using `@ngx-translate/core` and `@ngx-translate/http-loader`.</p>
+        <ul>
+            <li><strong>How it translates:</strong> Asynchronously loads JSON dictionaries and applies them via `TranslatePipe`.</li>
+            <li><strong>Language Switching:</strong> Instant in-memory switch with `translate.use(lang)` without page refresh.</li>
+            <li><strong>Translation format:</strong> `src/assets/i18n/{en,de}.json`.</li>
+            <li><strong>Best For:</strong> Interactive portals, single-page dashboards, and forms requiring real-time language toggling.</li>
+        </ul>
+        <a class="link" href="ngx-translate-demo.html">Explore ngx-translate-demo →</a>
+        <div style="margin-top: 10px;">
+            <a class="btn secondary" style="padding: 6px 14px; font-size: 0.85rem;" href="../ngx-translate-demo/docs/index.html">📂 Standalone Project Docs &rarr;</a>
+        </div>
+    </div>
+
+    <div class="card">
+        <span class="badge runtime">Runtime Bundled</span>
+        <h2>3. angular-translate</h2>
+        <p><strong>In-Memory Bundled Dictionaries</strong></p>
+        <p>Uses `@ngx-translate/core` with bundled TypeScript translation dictionaries for zero-network overhead.</p>
+        <ul>
+            <li><strong>How it translates:</strong> Pre-bundles translation objects and registers them via `setTranslation()`.</li>
+            <li><strong>Language Switching:</strong> Instant in-memory change via select dropdown without HTTP requests.</li>
+            <li><strong>Translation format:</strong> `src/i18n/{en-US,zh-tw,zh-cn}.ts`.</li>
+            <li><strong>Best For:</strong> Offline PWAs, hybrid mobile applications, and apps with concise translation sets.</li>
+        </ul>
+        <a class="link" href="angular-translate.html">Explore angular-translate →</a>
+        <div style="margin-top: 10px;">
+            <a class="btn secondary" style="padding: 6px 14px; font-size: 0.85rem;" href="../angular-translate/docs/index.html">📂 Standalone Project Docs &rarr;</a>
+        </div>
+    </div>
+
+    <div class="card">
+        <span class="badge runtime">Ecosystem</span>
+        <h2>4. angular-i18-next-demo</h2>
+        <p><strong>i18next Ecosystem Integration</strong></p>
+        <p>Employs `angular-i18next` for feature-rich internationalization and browser language auto-detection.</p>
+        <ul>
+            <li><strong>How it translates:</strong> Uses standard i18next engines with Angular reactive bindings.</li>
+            <li><strong>Language Switching:</strong> In-memory change with `i18next.changeLanguage()`.</li>
+            <li><strong>Translation format:</strong> `src/assets/locale/*.translation.json`.</li>
+            <li><strong>Best For:</strong> Teams already using i18next across React/Node/Vue micro-frontends needing unified translation workflows.</li>
+        </ul>
+        <a class="link" href="angular-i18-next-demo.html">Explore angular-i18-next-demo →</a>
+        <div style="margin-top: 10px;">
+            <a class="btn secondary" style="padding: 6px 14px; font-size: 0.85rem;" href="../angular-i18-next-demo/docs/index.html">📂 Standalone Project Docs &rarr;</a>
+        </div>
+    </div>
+</section>
+
+<section class="content">
+    <h2>Detailed Comparison Matrix</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Criterion</th>
+                <th>angular-i18n-example</th>
+                <th>ngx-translate-demo</th>
+                <th>angular-translate</th>
+                <th>angular-i18-next-demo</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Paradigm</strong></td>
+                <td>Compile-time inlining</td>
+                <td>Runtime asynchronous</td>
+                <td>Runtime bundled</td>
+                <td>Runtime ecosystem</td>
+            </tr>
+            <tr>
+                <td><strong>Page Reload Required?</strong></td>
+                <td>Yes (loads locale bundle)</td>
+                <td>No (instant in-memory)</td>
+                <td>No (instant in-memory)</td>
+                <td>No (instant in-memory)</td>
+            </tr>
+            <tr>
+                <td><strong>HTTP Requests for Translations</strong></td>
+                <td>0 (inlined into app chunk)</td>
+                <td>1 per language requested</td>
+                <td>0 (bundled in main chunk)</td>
+                <td>1 per language requested</td>
+            </tr>
+            <tr>
+                <td><strong>SEO & URL Structure</strong></td>
+                <td>Excellent (`/en/`, `/de/`, `/mr/`)</td>
+                <td>Requires manual URL handling</td>
+                <td>Requires manual URL handling</td>
+                <td>Requires manual URL handling</td>
+            </tr>
+            <tr>
+                <td><strong>Standard Format</strong></td>
+                <td>XLIFF 1.2 / 2.0</td>
+                <td>Custom JSON</td>
+                <td>TypeScript modules</td>
+                <td>i18next JSON</td>
+            </tr>
+            <tr>
+                <td><strong>Pluralization & Gender</strong></td>
+                <td>Built-in ICU MessageFormat</td>
+                <td>Requires plugin</td>
+                <td>Basic parameter injection</td>
+                <td>Built-in i18next plural rules</td>
+            </tr>
+            <tr>
+                <td><strong>Angular 22 Migration</strong></td>
+                <td>Completed</td>
+                <td>Completed</td>
+                <td>Completed</td>
+                <td>Completed</td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+<section class="content">
+    <h2>Decision Guide: Which Should You Choose?</h2>
+    <div class="info-box">
+        <h3>Choose <code>angular-i18n-example</code> if:</h3>
+        <ul>
+            <li>You need optimum performance and minimal bundle weight with zero runtime overhead.</li>
+            <li>Your site is search-engine indexed (SEO) and requires language-specific URLs (e.g. `/en/about`, `/de/about`).</li>
+            <li>Your team works with professional translators using standard XLIFF translation management systems (TMS).</li>
+        </ul>
+    </div>
+
+    <div class="info-box">
+        <h3>Choose <code>ngx-translate-demo</code> or <code>angular-translate</code> if:</h3>
+        <ul>
+            <li>Your users expect immediate language switching without a page refresh (e.g. settings dropdown).</li>
+            <li>You want simple JSON key-value files maintained by developers.</li>
+            <li>You are building offline or hybrid apps where network independence is required (`angular-translate`).</li>
+        </ul>
+    </div>
+</section>
+
+<footer>
+    <p>© <span id="footerYear">2026</span> Dinesh Veer</p>
+    <p>Angular Internationalization Showcase Documentation</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

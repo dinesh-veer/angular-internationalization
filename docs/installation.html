@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Installation & Setup | Angular Internationalization</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<header>
+    <a href="index.html" class="logo">🌐 Angular i18n</a>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="projects.html">Projects</a>
+        <a href="architecture.html">Architecture</a>
+        <a href="installation.html" class="active">Installation</a>
+        <a href="angular-i18n-example.html">Native i18n</a>
+        <a href="ngx-translate-demo.html">ngx-translate</a>
+        <a href="angular-translate.html">angular-translate</a>
+        <a href="angular-i18-next-demo.html">i18next</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <div class="hero-content">
+        <h1>Installation & Getting Started</h1>
+        <p>Complete guide to setting up, running, building, and testing all four projects in the repository.</p>
+    </div>
+</section>
+
+<section class="content">
+    <h1>Prerequisites</h1>
+    <table>
+        <thead>
+            <tr>
+                <th>Requirement</th>
+                <th>Recommended Version</th>
+                <th>Notes</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Node.js</strong></td>
+                <td><code>v22.22.3+</code>, <code>v24.15.0+</code>, or <code>v26+</code></td>
+                <td>Projects include <code>patch-node.cjs</code> to run seamlessly on any Node 24.x release.</td>
+            </tr>
+            <tr>
+                <td><strong>npm</strong></td>
+                <td><code>v10+</code> or <code>v11+</code></td>
+                <td>Default package manager.</td>
+            </tr>
+            <tr>
+                <td><strong>Angular CLI</strong></td>
+                <td><code>22.2.6</code></td>
+                <td>Installed locally per project via devDependencies.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="info-box">
+        <h3>Node.js 24 Compatibility (`patch-node.cjs`):</h3>
+        <p>
+            The Angular 22 CLI strictly checks Node minor versions. To guarantee that commands run smoothly in any Node 24 environment,
+            each project includes a lightweight <code>patch-node.cjs</code> hook preloaded in the npm scripts:
+        </p>
+        <pre><code>"start": "NODE_OPTIONS='--require ./patch-node.cjs' ng serve"</code></pre>
+        <p>This allows you to execute commands without needing to switch Node versions.</p>
+    </div>
+
+    <h2>Cloning the Repository</h2>
+    <pre><code>git clone https://github.com/dinesh-veer/angular-internationalization.git
+cd angular-internationalization</code></pre>
+
+    <h2>Project-by-Project Instructions</h2>
+
+    <h3>1. angular-i18n-example (Native Compile-Time i18n)</h3>
+    <pre><code>cd angular-i18n-example
+npm install
+
+# Run multi-locale preview (Recommended for testing language switching)
+npm run serve:all
+
+# Or run single-locale development server
+npm start
+
+# Run unit tests via Vitest
+npm test -- --watch=false
+
+# Build all production locales (/en/, /de/, /mr/)
+npm run build</code></pre>
+
+    <h3>2. ngx-translate-demo (Runtime JSON Translation)</h3>
+    <pre><code>cd ../ngx-translate-demo
+npm install
+
+# Start development server
+npm start
+
+# Open http://localhost:4200 to test runtime language switching
+
+# Run unit tests via Vitest
+npm test -- --watch=false
+
+# Build production bundle
+npm run build</code></pre>
+
+    <h3>3. angular-translate (Bundled In-Memory Dictionaries)</h3>
+    <pre><code>cd ../angular-translate
+npm install
+
+# Start development server
+npm start
+
+# Open http://localhost:4200 to test in-memory Chinese/English switching
+
+# Run unit tests via Vitest
+npm test -- --watch=false
+
+# Build production bundle
+npm run build</code></pre>
+
+    <h3>4. angular-i18-next-demo (i18next Ecosystem)</h3>
+    <pre><code>cd ../angular-i18-next-demo
+npm install
+
+# Start development server
+npm start
+
+# Run unit tests via Vitest
+npm test -- --watch=false
+
+# Build production bundle
+npm run build</code></pre>
+</section>
+
+<footer>
+    <p>© <span id="footerYear">2026</span> Dinesh Veer</p>
+    <p>Angular Internationalization Showcase Documentation</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
